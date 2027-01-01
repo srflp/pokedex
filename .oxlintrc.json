@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "jsx-a11y", "unicorn", "import"],
+  "plugins": ["typescript", "jsx-a11y", "unicorn", "import"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -9,21 +9,8 @@
   },
   "rules": {
     "import/no-named-as-default": "off",
-    "react/react-in-jsx-scope": "off",
     "typescript/consistent-type-imports": "error",
-    "typescript/consistent-type-exports": "error",
-    "no-restricted-imports": [
-      "warn",
-      {
-        "paths": [
-          {
-            "name": "react",
-            "importNames": ["memo", "useMemo", "useCallback"],
-            "message": "React Compiler memoizes automatically — drop manual memoization."
-          }
-        ]
-      }
-    ]
+    "typescript/consistent-type-exports": "error"
   },
-  "ignorePatterns": ["dist", "playwright-report", "test-results", "src/routeTree.gen.ts"]
+  "ignorePatterns": ["dist", "playwright-report", "test-results"]
 }

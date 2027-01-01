@@ -1,25 +1,26 @@
 import { Progress } from "../components/Progress";
 import type { PokemonStat } from "../api/pokemon";
 
-interface Props extends PokemonStat {
+interface Props {
+  stat: PokemonStat;
   max: number;
   color: string;
 }
 
-export const Stat = ({ emoji, name, value, max, color }: Props) => (
+export const Stat = (props: Props) => (
   <>
-    <p style={{ marginBottom: "0.3rem" }}>
-      {name}
+    <p style={{ "margin-bottom": "0.3rem" }}>
+      {props.stat.name}
       <span style={{ display: "block", float: "right" }}>
-        {value} <span role={"img"}>{emoji}</span>
+        {props.stat.value} <span aria-hidden="true">{props.stat.emoji}</span>
       </span>
     </p>
     <Progress
-      value={value}
-      max={max}
-      color={color}
-      background={"#faeee7"}
-      style={{ marginBottom: "1rem" }}
+      value={props.stat.value}
+      max={props.max}
+      color={props.color}
+      background="#faeee7"
+      style={{ "margin-bottom": "1rem" }}
     />
   </>
 );

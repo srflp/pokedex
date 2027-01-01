@@ -1,74 +1,64 @@
-import { useQuery } from "@tanstack/react-query";
+import { createMemo, For, latest } from "solid-js";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 import { capitalize } from "../common/helpers";
 import { DEFAULT_TYPE_COLOR, pokemonTypeColors } from "../common/pokemonTypeColors";
 import { type PokemonType } from "../common/pokemonTypes";
+import { AsyncContent } from "../components/AsyncContent";
 import { FlexCentered, BrightSection } from "../components/BaseComponents";
 import { Loader } from "../components/Loader";
 import { fetchPokemonTypes } from "../api/pokemon";
-import { Route } from "../routes";
 import { buttonContainer, filterButton, filterColorVar, filterTitle } from "./TypeFilter.css";
+import { useListSearch } from "./useListSearch";
 
 export const TypeFilter = () => {
-  const navigate = Route.useNavigate();
-  const { types: selectedTypes } = Route.useSearch();
+  const [search, setSearch] = useListSearch();
+  const pokemonTypes = createMemo(() => fetchPokemonTypes());
 
-  const { data: pokemonTypes = [] } = useQuery({
-    queryKey: ["pokemon-types"],
-    queryFn: fetchPokemonTypes,
-  });
-
-  const setTypes = (next: PokemonType[]) =>
-    navigate({
-      search: (prev) => ({ ...prev, types: next, page: 1 }),
-    });
+  // The URL changes once the filtered list is ready; the buttons should react right away.
+  const selectedTypes = () => latest(() => search.types);
 
   const toggleType = (type: PokemonType) => {
-    setTypes(
-      selectedTypes.includes(type)
-        ? selectedTypes.filter((t) => t !== type)
-        : [...selectedTypes, type],
-    );
+    const selected = selectedTypes();
+    setSearch({
+      types: selected.includes(type) ? selected.filter((t) => t !== type) : [...selected, type],
+    });
   };
 
   return (
     <BrightSection>
-      {pokemonTypes.length > 0 ? (
-        <>
-          <h2 className={filterTitle}>filter by type</h2>
-          <div className={buttonContainer}>
-            <button
-              className={filterButton({ selected: selectedTypes.length === 0 })}
-              style={assignInlineVars({ [filterColorVar]: DEFAULT_TYPE_COLOR })}
-              onClick={() => setTypes([])}
-            >
-              All
-            </button>
-            {pokemonTypes.map((type) => (
+      <AsyncContent
+        fallback={
+          <>
+            <h2 class={filterTitle}>loading type filter</h2>
+            <FlexCentered>
+              <Loader style={{ height: "4rem" }} />
+            </FlexCentered>
+          </>
+        }
+      >
+        <h2 class={filterTitle}>filter by type</h2>
+        <div class={buttonContainer}>
+          <button
+            class={filterButton({ selected: selectedTypes().length === 0 })}
+            style={assignInlineVars({ [filterColorVar]: DEFAULT_TYPE_COLOR })}
+            onClick={() => setSearch({ types: [] })}
+          >
+            All
+          </button>
+          <For each={pokemonTypes()}>
+            {(type) => (
               <button
-                key={type}
                 value={type}
-                className={filterButton({
-                  selected: selectedTypes.includes(type),
-                })}
-                style={assignInlineVars({
-                  [filterColorVar]: pokemonTypeColors[type],
-                })}
+                class={filterButton({ selected: selectedTypes().includes(type) })}
+                style={assignInlineVars({ [filterColorVar]: pokemonTypeColors[type] })}
                 onClick={() => toggleType(type)}
               >
                 {capitalize(type)}
               </button>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <h2 className={filterTitle}>loading type filter</h2>
-          <FlexCentered>
-            <Loader style={{ height: "4rem" }} />
-          </FlexCentered>
-        </>
-      )}
+            )}
+          </For>
+        </div>
+      </AsyncContent>
     </BrightSection>
   );
 };

@@ -2,7 +2,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/81b36aa8-9ffb-4018-a185-c02d2c232861/deploy-status)](https://app.netlify.com/projects/alledex/deploys)
 
-Pokédex is a web application written in TypeScript using the React library. It is a list of Pokémon with the ability to filter by type, search by name, and view details about each Pokémon.
+Pokédex is a web application written in TypeScript using the Solid library. It is a list of Pokémon with the ability to filter by type, search by name, and view details about each Pokémon.
 
 This project was created as a recruitment task for a summer internship at Allegro (2020).
 
@@ -25,6 +25,7 @@ It should start on port 3000.
 
 ## Changelog
 
+- **2027-01-02** — Migrated from React to [Solid 2.0](https://www.solidjs.com/). Replaced TanStack Query with Solid's built-in async and a small in-memory cache, TanStack Router with [`@solidjs/router`](https://github.com/solidjs/solid-router), and `clsx` with Solid's `class` arrays. Failed requests now show a retry button. Type filters in the URL changed from `?types=["fire"]` to `?types=fire`; old links still work. JS went from ~115 kB to ~44 kB gzip.
 - **2026-05-17** — Ran `checks` and `e2e` workflows on pushes to `main` (in addition to PRs).
 - **2026-05-17** — Replaced Prettier with [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) (the Oxc formatter, same family as oxlint): swapped the `format` / `format:check` scripts and renamed the CI job. Migrated ignore patterns from `.prettierignore` to `ignorePatterns` in a new `.oxfmtrc.json`. Adopted oxfmt's default `printWidth: 100` (up from Prettier's 80), which reflowed lines across the codebase.
 - **2026-05-16** — Hardened the dependency update flow against supply-chain attacks: set `minimumReleaseAge: 4320` (3 days) in `pnpm-workspace.yaml` so pnpm refuses to install package versions less than 72 hours old, and relocated Renovate config to `.github/renovate.json` while switching to `config:best-practices` (which enforces a complementary minimum release age at the PR-opening stage).

@@ -1,23 +1,32 @@
-import { useRef } from "react";
-import { BrightSection } from "../../components/BaseComponents";
+import { AsyncContent } from "../../components/AsyncContent";
+import { BrightSection, FlexCentered } from "../../components/BaseComponents";
+import { Loader } from "../../components/Loader";
 import { PageNav } from "./PageNav/PageNav";
 import { PokemonGrid } from "./PokemonGrid";
 import type { PokemonListItem } from "../../api/pokemon";
 
 interface Props {
   filteredPokemons: PokemonListItem[];
-  totalPages: number;
   perPage: number;
 }
 
-export const PokemonBrowser = ({ filteredPokemons, totalPages, perPage }: Props) => {
-  const pokemonBrowserRef = useRef<HTMLElement>(null);
+export const PokemonBrowser = (props: Props) => {
+  let browser: HTMLElement | undefined;
+  const totalPages = () => Math.ceil(props.filteredPokemons.length / props.perPage) || 1;
 
   return (
-    <BrightSection as="main" ref={pokemonBrowserRef} style={{ padding: "0.5rem" }}>
-      <PageNav pokemonBrowserRef={pokemonBrowserRef} totalPages={totalPages} isTop={true} />
-      <PokemonGrid filteredPokemons={filteredPokemons} perPage={perPage} />
-      <PageNav pokemonBrowserRef={pokemonBrowserRef} totalPages={totalPages} />
+    <BrightSection as="main" ref={(el) => (browser = el)} style={{ padding: "0.5rem" }}>
+      <AsyncContent
+        fallback={
+          <FlexCentered>
+            <Loader style={{ height: "4rem" }} />
+          </FlexCentered>
+        }
+      >
+        <PageNav totalPages={totalPages()} />
+        <PokemonGrid filteredPokemons={props.filteredPokemons} perPage={props.perPage} />
+        <PageNav totalPages={totalPages()} onPageChange={() => browser?.scrollIntoView()} />
+      </AsyncContent>
     </BrightSection>
   );
 };

@@ -1,6 +1,31 @@
 import type { PokeAPI } from "../common/pokeApiTypings";
 import { isPokemonType, type PokemonType } from "../common/pokemonTypes";
 
+// Results are kept for the whole session. Once loaded, they are returned without a promise, so
+// going back to the list renders it at once and the scroll position can be restored.
+// Failed requests are dropped, so they can be retried.
+const cached = <Args extends unknown[], T>(load: (...args: Args) => Promise<T>) => {
+  const results = new Map<string, T | Promise<T>>();
+  return (...args: Args): T | Promise<T> => {
+    const key = args.toString();
+    const existing = results.get(key);
+    if (existing !== undefined) return existing;
+    const promise = load(...args);
+    results.set(key, promise);
+    promise.then(
+      (result) => results.set(key, result),
+      () => results.delete(key),
+    );
+    return promise;
+  };
+};
+
+const fetchJson = async <T>(path: string): Promise<T> => {
+  const res = await fetch(`https://pokeapi.co/api/v2/${path}`);
+  if (!res.ok) throw new Error(`PokéAPI responded with ${res.status} for ${path}`);
+  return res.json();
+};
+
 export interface PokemonListItem {
   id: number;
   name: string;
@@ -18,23 +43,27 @@ const parsePokemon = ({ name, url }: PokeAPI.NamedAPIResource): PokemonListItem 
   };
 };
 
-export const fetchPokemonList = async (): Promise<PokemonListItem[]> => {
-  const res = await fetch("https://pokeapi.co/api/v2/pokemon/?limit=807");
-  const json = await res.json();
-  return (json.results as PokeAPI.NamedAPIResource[]).map(parsePokemon);
-};
+const fetchResources = async (path: string): Promise<PokeAPI.NamedAPIResource[]> =>
+  (await fetchJson<{ results: PokeAPI.NamedAPIResource[] }>(path)).results;
 
-export const fetchPokemonTypes = async (): Promise<PokemonType[]> => {
-  const res = await fetch("https://pokeapi.co/api/v2/type");
-  const json = await res.json();
-  return (json.results as PokeAPI.NamedAPIResource[]).map((t) => t.name).filter(isPokemonType);
-};
+export const fetchPokemonList = cached(async () =>
+  (await fetchResources("pokemon/?limit=807")).map(parsePokemon),
+);
 
-export const fetchPokemonNamesByType = async (type: PokemonType): Promise<string[]> => {
-  const res = await fetch(`https://pokeapi.co/api/v2/type/${type}`);
-  const json = (await res.json()) as PokeAPI.Type;
+export const fetchPokemonTypes = cached(async () =>
+  (await fetchResources("type")).map((t) => t.name).filter(isPokemonType),
+);
+
+const fetchPokemonNamesByType = cached(async (type: PokemonType) => {
+  const json = await fetchJson<PokeAPI.Type>(`type/${type}`);
   return json.pokemon.map((p) => p.pokemon.name);
-};
+});
+
+/** Names of the pokemons that have at least one of the types. */
+export const fetchPokemonNamesByTypes = cached(async (types: PokemonType[]) => {
+  const names = await Promise.all(types.map((type) => fetchPokemonNamesByType(type)));
+  return new Set(names.flat());
+});
 
 export interface PokemonStat {
   id: string;
@@ -86,8 +115,8 @@ const parsePokemonDetail = (pokemon: PokeAPI.Pokemon): PokemonDetail => ({
   height: (pokemon.height / 10).toString() + " m",
 });
 
-export const fetchPokemonDetail = async (pokemonName: string): Promise<PokemonDetail> => {
-  const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`);
-  const json = (await res.json()) as PokeAPI.Pokemon;
-  return parsePokemonDetail(json);
-};
+export const fetchPokemonDetail = cached(async (pokemonName: string): Promise<PokemonDetail> =>
+  parsePokemonDetail(
+    await fetchJson<PokeAPI.Pokemon>(`pokemon/${encodeURIComponent(pokemonName)}`),
+  ),
+);

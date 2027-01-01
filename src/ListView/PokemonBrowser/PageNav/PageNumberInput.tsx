@@ -1,71 +1,40 @@
-import { type ChangeEvent, type FocusEvent, type KeyboardEvent, useRef, useState } from "react";
-import { clsx } from "clsx";
-import { Route } from "../../../routes";
+import { createSignal } from "solid-js";
+import { useListSearch } from "../../useListSearch";
 import { pageNumberInput } from "./PageNumberInput.css";
 
 interface Props {
-  className?: string;
   totalPages: number;
 }
 
-const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
-  e.target.select();
-};
+export const PageNumberInput = (props: Props) => {
+  const [search, setSearch] = useListSearch();
+  // Holds the typed text, and resets when the page changes elsewhere (buttons, browser history).
+  const [inputValue, setInputValue] = createSignal(() => search.page.toString());
 
-export const PageNumberInput = ({ className, totalPages }: Props) => {
-  const navigate = Route.useNavigate();
-  const { page: currentPage } = Route.useSearch();
-  const [inputValue, setInputValue] = useState(currentPage.toString());
-  const [previousPage, setPreviousPage] = useState(currentPage);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  // Reset the input during render when the page changes elsewhere (nav buttons, browser history).
-  if (currentPage !== previousPage) {
-    setPreviousPage(currentPage);
-    setInputValue(currentPage.toString());
-  }
-
-  const setPage = (next: number) => navigate({ search: (prev) => ({ ...prev, page: next }) });
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const numericValue = e.target.value.replace(/\D/, "");
-    setInputValue(numericValue);
+  const handleInput = (input: HTMLInputElement) => {
+    const digits = input.value.replace(/\D/g, "");
+    if (input.value !== digits) input.value = digits;
+    setInputValue(digits);
   };
 
-  const updatePageNumber = () => {
-    if (inputValue !== "") {
-      const parsedPage = parseInt(inputValue.slice(-2));
-      if (parsedPage < 1) {
-        setPage(1);
-        setInputValue(currentPage.toString());
-      } else if (parsedPage > totalPages) {
-        setPage(totalPages);
-        setInputValue(currentPage.toString());
-      } else {
-        setPage(parsedPage);
-      }
-    } else {
-      setInputValue(currentPage.toString());
-    }
-  };
-
-  const handleEnter = (e: KeyboardEvent) => {
-    if (e.key === "Enter") {
-      updatePageNumber();
-      inputRef.current?.blur();
-    }
+  const commitPage = () => {
+    const typedPage = inputValue() === "" ? search.page : parseInt(inputValue().slice(-2));
+    const page = Math.min(Math.max(typedPage, 1), props.totalPages);
+    setInputValue(page.toString());
+    if (page !== search.page) setSearch({ page });
   };
 
   return (
     <input
-      ref={inputRef}
       type="text"
-      className={clsx(pageNumberInput, className)}
-      value={inputValue}
-      onChange={handleChange}
-      onFocus={handleFocus}
-      onBlur={updatePageNumber}
-      onKeyDown={handleEnter}
+      class={pageNumberInput}
+      value={inputValue()}
+      onInput={(e) => handleInput(e.currentTarget)}
+      onFocus={(e) => e.currentTarget.select()}
+      onBlur={commitPage}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
     />
   );
 };

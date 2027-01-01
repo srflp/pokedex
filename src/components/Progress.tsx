@@ -1,28 +1,25 @@
-import type { HTMLAttributes } from "react";
+import type { JSX } from "@solidjs/web";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 import { backgroundVar, colorVar, stat, statBar } from "./Progress.css";
 
-interface Props extends HTMLAttributes<HTMLDivElement> {
+interface Props {
   value: number;
   max: number;
   color: string;
   background?: string;
+  style?: JSX.CSSProperties;
 }
 
-export const Progress = ({ value, max, color, background, style: styleProp, ...rest }: Props) => (
+export const Progress = (props: Props) => (
   <div
-    className={stat}
+    class={stat}
     style={{
-      ...assignInlineVars({
-        [colorVar]: color,
-        ...(background ? { [backgroundVar]: background } : {}),
-      }),
-      ...styleProp,
+      ...assignInlineVars({ [colorVar]: props.color, [backgroundVar]: props.background }),
+      ...props.style,
     }}
-    {...rest}
   >
-    <span className={statBar} style={{ width: (value / max) * 100 + "%" }}>
-      {value}
+    <span class={statBar} style={{ width: (props.value / props.max) * 100 + "%" }}>
+      {props.value}
     </span>
   </div>
 );

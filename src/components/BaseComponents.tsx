@@ -1,28 +1,33 @@
-import type { HTMLAttributes, Ref } from "react";
-import { clsx } from "clsx";
+import { omit } from "solid-js";
+import { Dynamic, type JSX } from "@solidjs/web";
 import { brightSection, container, flex, flexCentered, grid } from "./BaseComponents.css";
 
-export const Container = ({ className, ...rest }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={clsx(container, className)} {...rest} />
+type DivProps = JSX.HTMLAttributes<HTMLDivElement>;
+
+export const Container = (props: DivProps) => (
+  <div {...omit(props, "class")} class={[container, props.class]} />
 );
 
-export const Grid = ({ className, ...rest }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={clsx(grid, className)} {...rest} />
+export const Grid = (props: DivProps) => (
+  <div {...omit(props, "class")} class={[grid, props.class]} />
 );
 
-export const Flex = ({ className, ...rest }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={clsx(flex, className)} {...rest} />
+export const Flex = (props: DivProps) => (
+  <div {...omit(props, "class")} class={[flex, props.class]} />
 );
 
-export const FlexCentered = ({ className, ...rest }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={clsx(flexCentered, className)} {...rest} />
+export const FlexCentered = (props: DivProps) => (
+  <div {...omit(props, "class")} class={[flexCentered, props.class]} />
 );
 
-interface BrightSectionProps extends HTMLAttributes<HTMLElement> {
+interface BrightSectionProps extends JSX.HTMLAttributes<HTMLElement> {
   as?: "section" | "main";
-  ref?: Ref<HTMLElement>;
 }
 
-export const BrightSection = ({ as: Tag = "section", className, ...rest }: BrightSectionProps) => (
-  <Tag className={clsx(brightSection, className)} {...rest} />
+export const BrightSection = (props: BrightSectionProps) => (
+  <Dynamic
+    component={props.as ?? "section"}
+    {...omit(props, "as", "class")}
+    class={[brightSection, props.class]}
+  />
 );
