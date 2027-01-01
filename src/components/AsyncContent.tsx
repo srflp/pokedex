@@ -6,6 +6,11 @@ import { Button } from "./Button";
 interface Props {
   fallback: JSX.Element;
   children: JSX.Element;
+  /**
+   * When this changes and `children` need new data, `fallback` replaces them until it arrives.
+   * Without it, the old content stays and the change, even of the URL, waits for the data.
+   */
+  on?: unknown;
 }
 
 /** Shows `fallback` until the data read by `children` arrives, or a retry button if it fails. */
@@ -17,6 +22,8 @@ export const AsyncContent = (props: Props) => (
       </FlexCentered>
     )}
   >
-    <Loading fallback={props.fallback}>{props.children}</Loading>
+    <Loading fallback={props.fallback} on={props.on}>
+      {props.children}
+    </Loading>
   </Errored>
 );
