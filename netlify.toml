@@ -2,6 +2,10 @@
 command = "pnpm build"
 publish = "dist"
 
+# pnpm's global virtual store (pnpm-workspace.yaml) only helps with worktrees.
+[build.environment]
+PNPM_CONFIG_VIRTUAL_STORE_TYPE = "project"
+
 [[redirects]]
 from = "/*"
 to = "/index.html"

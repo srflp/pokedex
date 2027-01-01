@@ -1,3 +1,7 @@
+# One copy of each package on the computer, shared by all worktrees, so installing
+# in a new one takes seconds (https://pnpm.io/git-worktrees). CI and Netlify turn it
+# off with PNPM_CONFIG_VIRTUAL_STORE_TYPE, as they start without a store to share.
+virtualStoreType: global
 minimumReleaseAge: 4320
 allowBuilds:
   esbuild: true
