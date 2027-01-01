@@ -4,20 +4,14 @@ import { brightSection, container, flex, flexCentered, grid } from "./BaseCompon
 
 type DivProps = JSX.HTMLAttributes<HTMLDivElement>;
 
-export const Container = (props: DivProps) => (
-  <div {...omit(props, "class")} class={[container, props.class]} />
-);
+export const Container = (props: DivProps) => <div {...props} class={[container, props.class]} />;
 
-export const Grid = (props: DivProps) => (
-  <div {...omit(props, "class")} class={[grid, props.class]} />
-);
+export const Grid = (props: DivProps) => <div {...props} class={[grid, props.class]} />;
 
-export const Flex = (props: DivProps) => (
-  <div {...omit(props, "class")} class={[flex, props.class]} />
-);
+export const Flex = (props: DivProps) => <div {...props} class={[flex, props.class]} />;
 
 export const FlexCentered = (props: DivProps) => (
-  <div {...omit(props, "class")} class={[flexCentered, props.class]} />
+  <div {...props} class={[flexCentered, props.class]} />
 );
 
 interface BrightSectionProps extends JSX.HTMLAttributes<HTMLElement> {
@@ -27,7 +21,7 @@ interface BrightSectionProps extends JSX.HTMLAttributes<HTMLElement> {
 export const BrightSection = (props: BrightSectionProps) => (
   <Dynamic
     component={props.as ?? "section"}
-    {...omit(props, "as", "class")}
+    {...omit(props, "as")}
     class={[brightSection, props.class]}
   />
 );

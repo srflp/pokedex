@@ -7,5 +7,5 @@ interface Props extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = (props: Props) => (
-  <button {...omit(props, "hide", "class")} class={[button({ hide: props.hide }), props.class]} />
+  <button {...omit(props, "hide")} class={[button({ hide: props.hide }), props.class]} />
 );
