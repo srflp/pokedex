@@ -1,11 +1,4 @@
-import {
-  type ChangeEvent,
-  type FocusEvent,
-  type KeyboardEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ChangeEvent, type FocusEvent, type KeyboardEvent, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { Route } from "../../../routes";
 import { pageNumberInput } from "./PageNumberInput.css";
@@ -23,11 +16,14 @@ export const PageNumberInput = ({ className, totalPages }: Props) => {
   const navigate = Route.useNavigate();
   const { page: currentPage } = Route.useSearch();
   const [inputValue, setInputValue] = useState(currentPage.toString());
+  const [previousPage, setPreviousPage] = useState(currentPage);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // Reset the input during render when the page changes elsewhere (nav buttons, browser history).
+  if (currentPage !== previousPage) {
+    setPreviousPage(currentPage);
     setInputValue(currentPage.toString());
-  }, [currentPage]);
+  }
 
   const setPage = (next: number) => navigate({ search: (prev) => ({ ...prev, page: next }) });
 
