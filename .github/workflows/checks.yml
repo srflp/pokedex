@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  # pnpm's global virtual store (pnpm-workspace.yaml) only helps with worktrees.
+  PNPM_CONFIG_VIRTUAL_STORE_TYPE: project
+
 jobs:
   oxfmt:
     name: format
