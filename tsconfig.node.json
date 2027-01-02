@@ -1,0 +1,10 @@
+{
+  // Files that run in Node.js. Kept apart from tsconfig.json so that Node's globals, such as
+  // `process`, still fail the type check in src.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["e2e", "*.ts"],
+  "contentMappers": []
+}
