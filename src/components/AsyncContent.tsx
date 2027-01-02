@@ -1,6 +1,7 @@
-import { Errored, Loading } from "solid-js";
+import { Errored, Loading, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { FlexCentered } from "./BaseComponents";
+import { NotFoundError } from "../api/pokemon";
+import { FlexCentered, Message } from "./BaseComponents";
 import { Button } from "./Button";
 
 interface Props {
@@ -13,13 +14,23 @@ interface Props {
   on?: unknown;
 }
 
-/** Shows `fallback` until the data read by `children` arrives, or a retry button if it fails. */
+/**
+ * Shows `fallback` until the data read by `children` arrives, or a retry button if it fails.
+ * Data that does not exist gets a message instead, as retrying would not help.
+ */
 export const AsyncContent = (props: Props) => (
   <Errored
-    fallback={(_error, reset) => (
-      <FlexCentered role="alert">
-        <Button onClick={reset}>could not load data, try again</Button>
-      </FlexCentered>
+    fallback={(error, reset) => (
+      <Show
+        when={error() instanceof NotFoundError}
+        fallback={
+          <FlexCentered role="alert">
+            <Button onClick={reset}>could not load data, try again</Button>
+          </FlexCentered>
+        }
+      >
+        <Message>not found</Message>
+      </Show>
     )}
   >
     <Loading fallback={props.fallback} on={props.on}>

@@ -7,13 +7,19 @@ interface TileProps {
   pokemonId: number;
 }
 
-const setDefaultImage = (e: { currentTarget: HTMLImageElement }) => {
-  e.currentTarget.src =
-    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png";
+const DEFAULT_IMAGE =
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/0.png";
+
+const setDefaultImage = ({ currentTarget: img }: { currentTarget: HTMLImageElement }) => {
+  // Setting the same src again would retry forever when the default image fails too.
+  if (img.src !== DEFAULT_IMAGE) img.src = DEFAULT_IMAGE;
 };
 
+// Tells the detail view that going back in history leads to the list.
+const LINK_STATE = JSON.stringify({ fromList: true });
+
 export const Tile = (props: TileProps) => (
-  <a href={`/pokemon/${props.name}`} class={styles.tile}>
+  <a href={`/pokemon/${props.name}`} state={LINK_STATE} class={styles.tile}>
     <div class={styles.label}>{capitalize(props.name)}</div>
     <img
       class={[styles.gridImage, props.pokemonId < 722 && styles.pixelated]}

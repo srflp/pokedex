@@ -3,13 +3,14 @@ import { useListSearch } from "../../useListSearch";
 import styles from "./PageNumberInput.module.css";
 
 interface Props {
+  page: number;
   totalPages: number;
 }
 
 export const PageNumberInput = (props: Props) => {
-  const [search, setSearch] = useListSearch();
+  const [, setSearch] = useListSearch();
   // Holds the typed text, and resets when the page changes elsewhere (buttons, browser history).
-  const [inputValue, setInputValue] = createSignal(() => search.page.toString());
+  const [inputValue, setInputValue] = createSignal(() => props.page.toString());
 
   const handleInput = (input: HTMLInputElement) => {
     const digits = input.value.replace(/\D/g, "");
@@ -18,10 +19,10 @@ export const PageNumberInput = (props: Props) => {
   };
 
   const commitPage = () => {
-    const typedPage = inputValue() === "" ? search.page : parseInt(inputValue().slice(-2));
+    const typedPage = inputValue() === "" ? props.page : parseInt(inputValue().slice(-2));
     const page = Math.min(Math.max(typedPage, 1), props.totalPages);
     setInputValue(page.toString());
-    if (page !== search.page) setSearch({ page });
+    if (page !== props.page) setSearch({ page });
   };
 
   return (

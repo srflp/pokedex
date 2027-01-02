@@ -20,8 +20,12 @@ const cached = <Args extends unknown[], T>(load: (...args: Args) => Promise<T>) 
   };
 };
 
+/** The requested resource does not exist, so retrying would not help. */
+export class NotFoundError extends Error {}
+
 const fetchJson = async <T>(path: string): Promise<T> => {
   const res = await fetch(`https://pokeapi.co/api/v2/${path}`);
+  if (res.status === 404) throw new NotFoundError(`PokéAPI has no ${path}`);
   if (!res.ok) throw new Error(`PokéAPI responded with ${res.status} for ${path}`);
   return res.json();
 };
