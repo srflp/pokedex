@@ -1,20 +1,20 @@
-import { footer, footerLink } from "./Footer.css";
+import styles from "./Footer.module.css";
 
 export const Footer = () => (
-  <footer class={footer}>
+  <footer class={styles.footer}>
     <p style={{ "padding-bottom": "0.2rem" }}>
       © 2020{" "}
-      <a class={footerLink} href="https://github.com/srflp">
+      <a class={styles.footerLink} href="https://github.com/srflp">
         Filip Sauer
       </a>
     </p>
     <p>
       Created using{" "}
-      <a class={footerLink} href="https://pokeapi.co/">
+      <a class={styles.footerLink} href="https://pokeapi.co/">
         PokéApi
       </a>{" "}
       and{" "}
-      <a class={footerLink} href="https://www.solidjs.com/">
+      <a class={styles.footerLink} href="https://www.solidjs.com/">
         Solid
       </a>
     </p>

@@ -1,0 +1,17 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pageNumber {
+  font-family: "VT323", monospace;
+  color: #33272a;
+  font-size: 1.25rem;
+  -webkit-tap-highlight-color: transparent;
+  cursor: text;
+
+  &:hover {
+    color: black;
+  }
+}

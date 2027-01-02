@@ -1,5 +1,5 @@
 import { BrightSection } from "../components/BaseComponents";
-import { searchInput } from "./Search.css";
+import styles from "./Search.module.css";
 import { useListSearch } from "./useListSearch";
 
 export const Search = () => {
@@ -14,7 +14,7 @@ export const Search = () => {
   return (
     <BrightSection>
       <input
-        class={searchInput}
+        class={styles.searchInput}
         type="search"
         placeholder=" 🔍 search"
         value={search.q}

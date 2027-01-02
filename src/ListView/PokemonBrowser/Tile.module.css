@@ -1,0 +1,56 @@
+.tile {
+  position: relative;
+  margin: auto;
+  display: block;
+  height: 100%;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  &::before {
+    content: " ";
+    display: block;
+    width: 100%;
+  }
+}
+
+.shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 40%;
+  width: 60%;
+  padding-top: 60%;
+  background: #fffcfa;
+}
+
+.gridImage {
+  position: absolute;
+  height: 100%;
+  z-index: 1;
+  transition: all 90ms ease-in-out;
+  image-rendering: smooth;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.label {
+  font-family: "VT323", monospace;
+  font-size: 1.3em;
+  white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: #33272a;
+  background-color: rgba(255, 255, 254, 0.7);
+  border-radius: 5px;
+}

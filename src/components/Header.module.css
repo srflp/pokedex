@@ -1,0 +1,12 @@
+.headerContainer {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.headerText {
+  font-family: "Baloo Paaji 2", sans-serif;
+  color: #33272a;
+  padding-left: 1rem;
+  font-size: 3rem;
+}

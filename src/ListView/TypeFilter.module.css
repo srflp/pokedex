@@ -1,0 +1,68 @@
+.filterTitle {
+  font-weight: 500;
+  color: #594a4e;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  overflow: hidden;
+  text-align: center;
+
+  &::before,
+  &::after {
+    background-color: #c9c9c9;
+    content: "";
+    display: inline-block;
+    height: 1px;
+    position: relative;
+    vertical-align: middle;
+    width: 50%;
+  }
+
+  &::before {
+    right: 0.5rem;
+    margin-left: -50%;
+  }
+
+  &::after {
+    left: 0.5rem;
+    margin-right: -50%;
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: left;
+}
+
+/* --filter-color is set inline by TypeFilter.tsx */
+.filterButton {
+  font-size: 1rem;
+  font-weight: normal;
+  color: #594a4e;
+  background-color: white;
+  border-radius: 0.5rem;
+  border: 1px solid var(--filter-color);
+  flex-grow: 1;
+  flex-basis: 0;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem;
+  outline: none;
+  transition: all 0.05s ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:active {
+    color: white;
+    background-color: var(--filter-color);
+  }
+}
+
+.selected {
+  font-weight: 500;
+  color: white;
+  background-color: var(--filter-color);
+  flex-grow: 3;
+}

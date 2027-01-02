@@ -1,0 +1,13 @@
+.pageNumberInput {
+  font-family: "VT323", monospace;
+  font-size: 1.5rem;
+  width: 2ch;
+  color: #33272a;
+  background-color: #faeee7;
+  border: none;
+  border-radius: 4px;
+  text-align: right;
+  appearance: none;
+  outline: none;
+  padding: 0;
+}

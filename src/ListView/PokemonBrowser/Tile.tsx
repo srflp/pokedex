@@ -1,5 +1,5 @@
 import { capitalize } from "../../common/helpers";
-import { gridImage, label, shadow, tile } from "./Tile.css";
+import styles from "./Tile.module.css";
 
 interface TileProps {
   imgSrc: string;
@@ -13,15 +13,15 @@ const setDefaultImage = (e: { currentTarget: HTMLImageElement }) => {
 };
 
 export const Tile = (props: TileProps) => (
-  <a href={`/pokemon/${props.name}`} class={tile}>
-    <div class={label}>{capitalize(props.name)}</div>
+  <a href={`/pokemon/${props.name}`} class={styles.tile}>
+    <div class={styles.label}>{capitalize(props.name)}</div>
     <img
-      class={gridImage({ pixelated: props.pokemonId < 722 })}
+      class={[styles.gridImage, props.pokemonId < 722 && styles.pixelated]}
       src={props.imgSrc}
       alt={capitalize(props.name) + " - a pokemon"}
       onError={setDefaultImage}
       id={props.name}
     />
-    <div class={shadow} />
+    <div class={styles.shadow} />
   </a>
 );
