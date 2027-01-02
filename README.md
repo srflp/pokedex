@@ -25,6 +25,7 @@ It should start on port 3000.
 
 ## Changelog
 
+- **2027-01-02** — Added [vite-css-modules](https://github.com/privatenumber/vite-css-modules) to generate types for CSS Modules, so a typo in a class name fails `pnpm typecheck`. It runs only in dev and type checking; production builds are unchanged.
 - **2027-01-02** — Added [fallow](https://fallow.tools) (`pnpm fallow`), which reports unused files, exports and dependencies, as a PR check. Removed an unused PokéAPI type it found.
 - **2027-01-02** — Replaced the discontinued `tsgo` preview (`@typescript/native-preview`) with [tsrs](https://github.com/oxc-project/tsrs), the Oxc project's Rust port of TypeScript 7, for type checking.
 - **2027-01-02** — Replaced vanilla-extract with CSS Modules, which Solid's docs recommend for component styles and Vite supports out of the box. Removed four dev dependencies and ~0.9 kB gzip of JS + CSS.
