@@ -41,3 +41,12 @@
   border-radius: 10px;
   margin-bottom: 0.5rem;
 }
+
+.message {
+  display: block;
+  padding: 1rem;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 1.25rem;
+  color: #33272a;
+}

@@ -1,5 +1,6 @@
+import { Show } from "solid-js";
 import { AsyncContent } from "../../components/AsyncContent";
-import { BrightSection, FlexCentered } from "../../components/BaseComponents";
+import { BrightSection, FlexCentered, Message } from "../../components/BaseComponents";
 import { Loader } from "../../components/Loader";
 import { PageNav } from "./PageNav/PageNav";
 import { PokemonGrid } from "./PokemonGrid";
@@ -15,6 +16,8 @@ export const PokemonBrowser = (props: Props) => {
   const [search] = useListSearch();
   let browser: HTMLElement | undefined;
   const totalPages = () => Math.ceil(props.filteredPokemons.length / props.perPage) || 1;
+  // The URL can have a page past the last one.
+  const page = () => Math.min(search.page, totalPages());
 
   return (
     <BrightSection as="main" ref={(el) => (browser = el)} style={{ padding: "0.5rem" }}>
@@ -26,9 +29,22 @@ export const PokemonBrowser = (props: Props) => {
           </FlexCentered>
         }
       >
-        <PageNav totalPages={totalPages()} />
-        <PokemonGrid filteredPokemons={props.filteredPokemons} perPage={props.perPage} />
-        <PageNav totalPages={totalPages()} onPageChange={() => browser?.scrollIntoView()} />
+        <Show
+          when={props.filteredPokemons.length > 0}
+          fallback={<Message>no pokémon found</Message>}
+        >
+          <PageNav page={page()} totalPages={totalPages()} />
+          <PokemonGrid
+            filteredPokemons={props.filteredPokemons}
+            page={page()}
+            perPage={props.perPage}
+          />
+          <PageNav
+            page={page()}
+            totalPages={totalPages()}
+            onPageChange={() => browser?.scrollIntoView()}
+          />
+        </Show>
       </AsyncContent>
     </BrightSection>
   );

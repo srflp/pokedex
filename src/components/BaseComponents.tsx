@@ -16,6 +16,10 @@ export const FlexCentered = (props: DivProps) => (
   <div {...props} class={[styles.flexCentered, props.class]} />
 );
 
+export const Message = (props: JSX.HTMLAttributes<HTMLOutputElement>) => (
+  <output {...props} class={[styles.message, props.class]} />
+);
+
 interface BrightSectionProps extends JSX.HTMLAttributes<HTMLElement> {
   as?: "section" | "main";
 }

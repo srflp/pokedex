@@ -1,5 +1,5 @@
 import { createEffect, createMemo, For } from "solid-js";
-import { useParams } from "@solidjs/router";
+import { useLocation, useNavigate, useParams } from "@solidjs/router";
 import { fetchPokemonDetail } from "../api/pokemon";
 import { capitalize } from "../common/helpers";
 import { AsyncContent } from "../components/AsyncContent";
@@ -12,6 +12,8 @@ import styles from "./PokemonView.module.css";
 
 export const PokemonView = () => {
   const params = useParams<{ pokemonName: string }>();
+  const location = useLocation<{ fromList: boolean }>();
+  const navigate = useNavigate();
   const pokemon = createMemo(() => fetchPokemonDetail(params.pokemonName));
 
   const statColor = () => {
@@ -19,17 +21,25 @@ export const PokemonView = () => {
     return mainType ? pokemonTypeColors[mainType] : DEFAULT_TYPE_COLOR;
   };
 
+  // Going back in history keeps the list's filters and scroll position, but after opening
+  // the page from a direct link it would leave the app.
+  const goBack = () => (location.state?.fromList ? navigate(-1) : navigate("/"));
+
   createEffect(
     () => params.pokemonName,
     (name) => {
+      const previousTitle = document.title;
       document.title = capitalize(name) + " - Pokédex";
+      return () => {
+        document.title = previousTitle;
+      };
     },
   );
 
   return (
     <BrightSection>
       <Flex class={styles.backRow}>
-        <Button onClick={() => window.history.back()}>&lt; back</Button>
+        <Button onClick={goBack}>&lt; back</Button>
       </Flex>
       <Flex class={styles.mainColumn}>
         <AsyncContent fallback={<Loader style={{ "max-height": "4rem" }} />}>
