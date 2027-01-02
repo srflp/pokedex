@@ -1,33 +1,26 @@
-import { type ChangeEvent } from "react";
 import { BrightSection } from "../components/BaseComponents";
-import { Route } from "../routes";
 import { searchInput } from "./Search.css";
+import { useListSearch } from "./useListSearch";
 
 export const Search = () => {
-  const navigate = Route.useNavigate();
-  const { q } = Route.useSearch();
+  const [search, setSearch] = useListSearch();
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.toLowerCase();
-    navigate({
-      search: (prev) => ({ ...prev, q: value, page: 1 }),
-      replace: true,
-    });
+  const handleInput = (input: HTMLInputElement) => {
+    const value = input.value.toLowerCase();
+    if (input.value !== value) input.value = value;
+    setSearch({ q: value }, { replace: true });
   };
 
   return (
     <BrightSection>
       <input
-        className={searchInput}
+        class={searchInput}
         type="search"
-        placeholder={" 🔍 search"}
-        value={q}
-        onFocus={(e) => {
-          const target = e.target;
-          target.placeholder = " 🔍      ";
-        }}
-        onBlur={(e) => (e.target.placeholder = " 🔍 search")}
-        onChange={handleChange}
+        placeholder=" 🔍 search"
+        value={search.q}
+        onFocus={(e) => (e.currentTarget.placeholder = " 🔍      ")}
+        onBlur={(e) => (e.currentTarget.placeholder = " 🔍 search")}
+        onInput={(e) => handleInput(e.currentTarget)}
       />
     </BrightSection>
   );

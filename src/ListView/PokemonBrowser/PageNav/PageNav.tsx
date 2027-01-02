@@ -1,43 +1,41 @@
-import type { RefObject } from "react";
 import { PageNumberInput } from "./PageNumberInput";
 import { Flex } from "../../../components/BaseComponents";
 import { Button } from "../../../components/Button";
-import { Route } from "../../../routes";
+import { useListSearch } from "../../useListSearch";
 import { nav, pageNumber } from "./PageNav.css";
 
 interface Props {
-  pokemonBrowserRef: RefObject<HTMLElement | null>;
   totalPages: number;
-  isTop?: boolean;
+  /** Called when a button changes the page. */
+  onPageChange?: () => void;
 }
 
-export const PageNav = ({ pokemonBrowserRef, totalPages, isTop }: Props) => {
-  const navigate = Route.useNavigate();
-  const { page: currentPage } = Route.useSearch();
+export const PageNav = (props: Props) => {
+  const [search, setSearch] = useListSearch();
 
   const setPage = (next: number) => {
-    navigate({ search: (prev) => ({ ...prev, page: next }) });
-    if (!isTop) pokemonBrowserRef.current?.scrollIntoView();
+    setSearch({ page: next });
+    props.onPageChange?.();
   };
 
   return (
-    <nav className={nav}>
+    <nav class={nav}>
       <Flex>
-        <Button onClick={() => setPage(1)} hide={currentPage === 1}>
+        <Button onClick={() => setPage(1)} hide={search.page === 1}>
           &lt;&lt;
         </Button>
-        <Button onClick={() => setPage(currentPage - 1)} hide={currentPage === 1}>
+        <Button onClick={() => setPage(search.page - 1)} hide={search.page === 1}>
           &lt; prev
         </Button>
       </Flex>
-      <label className={pageNumber}>
-        page <PageNumberInput totalPages={totalPages} />/{totalPages}
+      <label class={pageNumber}>
+        page <PageNumberInput totalPages={props.totalPages} />/{props.totalPages}
       </label>
       <Flex>
-        <Button onClick={() => setPage(currentPage + 1)} hide={currentPage === totalPages}>
+        <Button onClick={() => setPage(search.page + 1)} hide={search.page === props.totalPages}>
           next &gt;
         </Button>
-        <Button onClick={() => setPage(totalPages)} hide={currentPage === totalPages}>
+        <Button onClick={() => setPage(props.totalPages)} hide={search.page === props.totalPages}>
           &gt;&gt;
         </Button>
       </Flex>

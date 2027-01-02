@@ -1,10 +1,11 @@
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { createRouter } from "@solidjs/router";
+import { ListView } from "./ListView/ListView";
+import { PokemonView } from "./PokemonView/PokemonView";
 
-export const router = createRouter({ routeTree });
-
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
+export const Router = createRouter({
+  routes: [
+    { path: "/", component: ListView },
+    { path: "/pokemon/:pokemonName", component: PokemonView },
+    { path: "*", component: () => <p>Not Found</p> },
+  ],
+});
