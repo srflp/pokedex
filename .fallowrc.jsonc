@@ -1,0 +1,9 @@
+{
+  // Dead code check (`pnpm fallow`). The script passes --fail-on-findings, as
+  // most rules only warn by default.
+  "$schema": "./node_modules/fallow/schema.json",
+  "ignoreExportsUsedInFile": true,
+  // Every file in e2e/ counts as an entry point, so without this an unused
+  // export there wouldn't be reported.
+  "includeEntryExports": true,
+}

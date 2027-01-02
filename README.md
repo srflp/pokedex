@@ -25,6 +25,7 @@ It should start on port 3000.
 
 ## Changelog
 
+- **2027-01-02** — Added [fallow](https://fallow.tools) (`pnpm fallow`), which reports unused files, exports and dependencies, as a PR check. Removed an unused PokéAPI type it found.
 - **2027-01-02** — Replaced the discontinued `tsgo` preview (`@typescript/native-preview`) with [tsrs](https://github.com/oxc-project/tsrs), the Oxc project's Rust port of TypeScript 7, for type checking.
 - **2027-01-02** — Replaced vanilla-extract with CSS Modules, which Solid's docs recommend for component styles and Vite supports out of the box. Removed four dev dependencies and ~0.9 kB gzip of JS + CSS.
 - **2027-01-02** — Migrated from React to [Solid 2.0](https://www.solidjs.com/). Replaced TanStack Query with Solid's built-in async and a small in-memory cache, TanStack Router with [`@solidjs/router`](https://github.com/solidjs/solid-router), and `clsx` with Solid's `class` arrays. Failed requests now show a retry button. Type filters in the URL changed from `?types=["fire"]` to `?types=fire`; old links still work. JS went from ~115 kB to ~37 kB gzip.

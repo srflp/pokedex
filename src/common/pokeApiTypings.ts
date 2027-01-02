@@ -1,12 +1,5 @@
 export namespace PokeAPI {
   // Common models
-  export interface APIResourceList<T extends NamedAPIResource | APIResource> {
-    count: number;
-    next: string | null;
-    previous: string | null;
-    results: T extends NamedAPIResource ? NamedAPIResource[] : APIResource[];
-  }
-
   export interface APIResource {
     url: string;
   }
