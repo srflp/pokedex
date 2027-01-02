@@ -1,8 +1,8 @@
-/* --type-color is set inline by PokemonView.tsx */
+/* --type-color and --type-text-color are set inline by PokemonView.tsx */
 .typeBadge {
   font-size: 0.9rem;
   font-weight: 500;
-  color: white;
+  color: var(--type-text-color);
   border-radius: 5px;
   background-color: var(--type-color);
   padding: 0.5rem;

@@ -6,7 +6,7 @@ import { AsyncContent } from "../components/AsyncContent";
 import { BrightSection, Flex } from "../components/BaseComponents";
 import { Button } from "../components/Button";
 import { Loader } from "../components/Loader";
-import { DEFAULT_TYPE_COLOR, pokemonTypeColors } from "../common/pokemonTypeColors";
+import { DEFAULT_TYPE_COLOR, pokemonTypeColors, typeColorVars } from "../common/pokemonTypeColors";
 import { Stat } from "./Stat";
 import styles from "./PokemonView.module.css";
 
@@ -52,7 +52,7 @@ export const PokemonView = () => {
           <Flex>
             <For each={pokemon().types}>
               {(type) => (
-                <div class={styles.typeBadge} style={{ "--type-color": pokemonTypeColors[type] }}>
+                <div class={styles.typeBadge} style={typeColorVars(type)}>
                   {capitalize(type)}
                 </div>
               )}

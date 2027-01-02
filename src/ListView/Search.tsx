@@ -16,6 +16,7 @@ export const Search = () => {
       <input
         class={styles.searchInput}
         type="search"
+        aria-label="search"
         placeholder=" 🔍 search"
         value={search.q}
         onFocus={(e) => (e.currentTarget.placeholder = " 🔍      ")}

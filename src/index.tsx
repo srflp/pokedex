@@ -12,7 +12,7 @@ render(
       {(props) => (
         <Container>
           <Header />
-          {props.children}
+          <main>{props.children}</main>
           <Footer />
         </Container>
       )}

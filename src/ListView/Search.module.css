@@ -3,10 +3,10 @@
   background-color: transparent;
   width: 100%;
   border: none;
+  border-radius: 0.5rem;
   text-align: center;
   -moz-appearance: textfield;
   -webkit-appearance: none;
-  outline: none;
   padding: 0.5rem 0;
 
   &::placeholder {

@@ -1,5 +1,4 @@
-import { omit } from "solid-js";
-import { Dynamic, type JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import styles from "./BaseComponents.module.css";
 
 type DivProps = JSX.HTMLAttributes<HTMLDivElement>;
@@ -20,14 +19,6 @@ export const Message = (props: JSX.HTMLAttributes<HTMLOutputElement>) => (
   <output {...props} class={[styles.message, props.class]} />
 );
 
-interface BrightSectionProps extends JSX.HTMLAttributes<HTMLElement> {
-  as?: "section" | "main";
-}
-
-export const BrightSection = (props: BrightSectionProps) => (
-  <Dynamic
-    component={props.as ?? "section"}
-    {...omit(props, "as")}
-    class={[styles.brightSection, props.class]}
-  />
+export const BrightSection = (props: JSX.HTMLAttributes<HTMLElement>) => (
+  <section {...props} class={[styles.brightSection, props.class]} />
 );

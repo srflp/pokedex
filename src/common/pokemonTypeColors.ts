@@ -1,5 +1,7 @@
 import type { PokemonType } from "./pokemonTypes";
 
+const DARK_TEXT = "#33272a";
+
 export const DEFAULT_TYPE_COLOR = "#b4b4b4";
 
 export const pokemonTypeColors: Record<PokemonType, string> = {
@@ -22,3 +24,12 @@ export const pokemonTypeColors: Record<PokemonType, string> = {
   steel: "#B7B7CE",
   fairy: "#D685AD",
 };
+
+/** Types whose color is dark enough for white text (a contrast of at least 4.5:1). */
+const typesWithWhiteText = new Set<PokemonType>(["fighting", "poison", "ghost", "dragon", "dark"]);
+
+/** CSS variables with the type's color, and a color for text on it. Without a type, the default. */
+export const typeColorVars = (type?: PokemonType) => ({
+  "--type-color": type ? pokemonTypeColors[type] : DEFAULT_TYPE_COLOR,
+  "--type-text-color": type && typesWithWhiteText.has(type) ? "white" : DARK_TEXT,
+});

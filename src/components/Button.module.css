@@ -7,7 +7,6 @@
   border-radius: 0.5rem;
   cursor: pointer;
   border: none;
-  outline: none;
   -webkit-tap-highlight-color: transparent;
 
   &:hover {

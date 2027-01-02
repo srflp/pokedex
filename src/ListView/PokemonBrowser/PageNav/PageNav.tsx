@@ -5,6 +5,8 @@ import { useListSearch } from "../../useListSearch";
 import styles from "./PageNav.module.css";
 
 interface Props {
+  /** Tells the navigations on a page apart in screen readers. */
+  label: string;
   page: number;
   totalPages: number;
   /** Called when a button changes the page. */
@@ -20,7 +22,7 @@ export const PageNav = (props: Props) => {
   };
 
   return (
-    <nav class={styles.nav}>
+    <nav class={styles.nav} aria-label={props.label}>
       <Flex>
         <Button onClick={() => setPage(1)} hide={props.page === 1}>
           &lt;&lt;

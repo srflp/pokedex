@@ -20,7 +20,7 @@ export const PokemonBrowser = (props: Props) => {
   const page = () => Math.min(search.page, totalPages());
 
   return (
-    <BrightSection as="main" ref={(el) => (browser = el)} style={{ padding: "0.5rem" }}>
+    <BrightSection ref={(el) => (browser = el)} style={{ padding: "0.5rem" }}>
       <AsyncContent
         on={search.types}
         fallback={
@@ -33,13 +33,14 @@ export const PokemonBrowser = (props: Props) => {
           when={props.filteredPokemons.length > 0}
           fallback={<Message>no pokémon found</Message>}
         >
-          <PageNav page={page()} totalPages={totalPages()} />
+          <PageNav label="pages, top" page={page()} totalPages={totalPages()} />
           <PokemonGrid
             filteredPokemons={props.filteredPokemons}
             page={page()}
             perPage={props.perPage}
           />
           <PageNav
+            label="pages, bottom"
             page={page()}
             totalPages={totalPages()}
             onPageChange={() => browser?.scrollIntoView()}

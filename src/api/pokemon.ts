@@ -1,3 +1,4 @@
+import { capitalize } from "../common/helpers";
 import type { PokeAPI } from "../common/pokeApiTypings";
 import { isPokemonType, type PokemonType } from "../common/pokemonTypes";
 
@@ -93,8 +94,6 @@ const statNameToEmoji: { [key: string]: string } = {
   attack: "  🗡️",
   hp: "  ❤️",
 };
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const parsePokemonDetail = (pokemon: PokeAPI.Pokemon): PokemonDetail => ({
   id: pokemon.id,
