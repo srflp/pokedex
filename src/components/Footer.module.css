@@ -6,6 +6,13 @@
   color: rgb(160, 160, 160);
 }
 
+.disclaimer {
+  max-width: 32rem;
+  margin: 0.6rem auto 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .footerLink {
   text-decoration: none;
   color: rgb(130, 130, 130);
