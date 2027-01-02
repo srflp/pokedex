@@ -1,6 +1,6 @@
 import { createMemo, For } from "solid-js";
 import { capitalize } from "../common/helpers";
-import { DEFAULT_TYPE_COLOR, pokemonTypeColors } from "../common/pokemonTypeColors";
+import { typeColorVars } from "../common/pokemonTypeColors";
 import { type PokemonType } from "../common/pokemonTypes";
 import { AsyncContent } from "../components/AsyncContent";
 import { FlexCentered, BrightSection } from "../components/BaseComponents";
@@ -36,7 +36,8 @@ export const TypeFilter = () => {
         <div class={styles.buttonContainer}>
           <button
             class={[styles.filterButton, search.types.length === 0 && styles.selected]}
-            style={{ "--filter-color": DEFAULT_TYPE_COLOR }}
+            style={typeColorVars()}
+            aria-pressed={search.types.length === 0 ? "true" : "false"}
             onClick={() => setSearch({ types: [] })}
           >
             All
@@ -46,7 +47,8 @@ export const TypeFilter = () => {
               <button
                 value={type}
                 class={[styles.filterButton, search.types.includes(type) && styles.selected]}
-                style={{ "--filter-color": pokemonTypeColors[type] }}
+                style={typeColorVars(type)}
+                aria-pressed={search.types.includes(type) ? "true" : "false"}
                 onClick={() => toggleType(type)}
               >
                 {capitalize(type)}
