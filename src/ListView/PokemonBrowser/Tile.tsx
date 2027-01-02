@@ -25,6 +25,8 @@ export const Tile = (props: TileProps) => (
       class={[styles.gridImage, props.pokemonId < 722 && styles.pixelated]}
       src={props.imgSrc}
       alt={capitalize(props.name) + " - a pokemon"}
+      width={96}
+      height={96}
       onError={setDefaultImage}
       id={props.name}
     />

@@ -1,5 +1,5 @@
 .button {
-  font-family: "VT323", monospace;
+  font-family: "VT323", "VT323 Fallback", monospace;
   color: #33272a;
   background-color: rgb(235, 235, 235);
   padding: 0.75rem;

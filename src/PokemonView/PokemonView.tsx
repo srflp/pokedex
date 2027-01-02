@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "@solidjs/router";
 import { fetchPokemonDetail } from "../api/pokemon";
 import { capitalize } from "../common/helpers";
 import { AsyncContent } from "../components/AsyncContent";
-import { BrightSection, Flex } from "../components/BaseComponents";
+import { BrightSection, Flex, FlexCentered } from "../components/BaseComponents";
 import { Button } from "../components/Button";
 import { Loader } from "../components/Loader";
 import { DEFAULT_TYPE_COLOR, pokemonTypeColors, typeColorVars } from "../common/pokemonTypeColors";
@@ -42,12 +42,20 @@ export const PokemonView = () => {
         <Button onClick={goBack}>&lt; back</Button>
       </Flex>
       <Flex class={styles.mainColumn}>
-        <AsyncContent fallback={<Loader style={{ "max-height": "4rem" }} />}>
+        <AsyncContent
+          fallback={
+            <FlexCentered class={styles.loading}>
+              <Loader style={{ height: "4rem" }} />
+            </FlexCentered>
+          }
+        >
           <h1 class={styles.pageTitle}>{capitalize(pokemon().name)}</h1>
           <img
             class={styles.spriteImage}
             src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon().id}.png`}
             alt={pokemon().name}
+            width={96}
+            height={96}
           />
           <Flex>
             <For each={pokemon().types}>

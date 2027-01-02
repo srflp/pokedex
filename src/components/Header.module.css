@@ -5,7 +5,7 @@
 }
 
 .headerText {
-  font-family: "Baloo Paaji 2", sans-serif;
+  font-family: "Baloo Paaji 2", "Baloo Paaji 2 Fallback", sans-serif;
   color: #33272a;
   padding-left: 1rem;
   font-size: 3rem;
