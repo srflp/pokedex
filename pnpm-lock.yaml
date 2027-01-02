@@ -185,6 +185,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/baloo-paaji-2':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/vt323':
+        specifier: 6.0.1
+        version: 6.0.1
       '@solidjs/router':
         specifier: 2.0.1
         version: 2.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -290,6 +296,12 @@ packages:
     resolution: {integrity: sha512-CL4nppmpWo1svGPodwBuNSHEWWU2WTV01LIlJD8RBkNy8uekFYU4HpaYHqC1t/4dkV3kYIhJUzC3lB6EYp13Jg==}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/baloo-paaji-2@6.0.1':
+    resolution: {integrity: sha512-m9mkCPT+Ns7zQ1xaDVv5/KKCV8Pae2P9qqJSy1e+xbzdKHPJUmHz/TZutf/H5y8J/6zB0og/nDXOhsimLmaDSQ==}
+
+  '@fontsource/vt323@6.0.1':
+    resolution: {integrity: sha512-wVEohTVUIodupBol6shOeU1nDyWMEI95WCbix+KSvRVIX2kuylCPgp9/zmvWWvyL08HxNRSeCM8Eol1MOyhmYQ==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1153,6 +1165,10 @@ snapshots:
 
   '@fallow-cli/win32-x64-msvc@4.1.0':
     optional: true
+
+  '@fontsource/baloo-paaji-2@6.0.1': {}
+
+  '@fontsource/vt323@6.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

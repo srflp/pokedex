@@ -24,7 +24,8 @@ export const PokemonBrowser = (props: Props) => {
       <AsyncContent
         on={search.types}
         fallback={
-          <FlexCentered>
+          // As tall as the screen, so that the footer does not jump when the grid appears.
+          <FlexCentered style={{ "min-height": "100vh" }}>
             <Loader style={{ height: "4rem" }} />
           </FlexCentered>
         }

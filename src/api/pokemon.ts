@@ -55,10 +55,6 @@ export const fetchPokemonList = cached(async () =>
   (await fetchResources("pokemon/?limit=807")).map(parsePokemon),
 );
 
-export const fetchPokemonTypes = cached(async () =>
-  (await fetchResources("type")).map((t) => t.name).filter(isPokemonType),
-);
-
 const fetchPokemonNamesByType = cached(async (type: PokemonType) => {
   const json = await fetchJson<PokeAPI.Type>(`type/${type}`);
   return json.pokemon.map((p) => p.pokemon.name);

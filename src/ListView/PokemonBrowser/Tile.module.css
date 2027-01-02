@@ -27,6 +27,7 @@
 
 .gridImage {
   position: absolute;
+  width: auto;
   height: 100%;
   z-index: 1;
   transition: all 90ms ease-in-out;
@@ -42,7 +43,7 @@
 }
 
 .label {
-  font-family: "VT323", monospace;
+  font-family: "VT323", "VT323 Fallback", monospace;
   font-size: 1.3em;
   white-space: nowrap;
   position: absolute;
