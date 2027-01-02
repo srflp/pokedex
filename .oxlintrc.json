@@ -9,6 +9,7 @@
   },
   "rules": {
     "import/no-named-as-default": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "typescript/consistent-type-imports": "error",
     "typescript/consistent-type-exports": "error"
   },
