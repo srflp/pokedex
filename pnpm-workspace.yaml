@@ -3,5 +3,3 @@
 # off with PNPM_CONFIG_VIRTUAL_STORE_TYPE, as they start without a store to share.
 virtualStoreType: global
 minimumReleaseAge: 4320
-allowBuilds:
-  esbuild: true

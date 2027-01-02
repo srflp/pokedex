@@ -1,6 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { assignInlineVars } from "@vanilla-extract/dynamic";
-import { backgroundVar, colorVar, stat, statBar } from "./Progress.css";
+import styles from "./Progress.module.css";
 
 interface Props {
   value: number;
@@ -12,13 +11,14 @@ interface Props {
 
 export const Progress = (props: Props) => (
   <div
-    class={stat}
+    class={styles.stat}
     style={{
-      ...assignInlineVars({ [colorVar]: props.color, [backgroundVar]: props.background }),
+      "--progress-color": props.color,
+      "--progress-background": props.background,
       ...props.style,
     }}
   >
-    <span class={statBar} style={{ width: (props.value / props.max) * 100 + "%" }}>
+    <span class={styles.statBar} style={{ width: (props.value / props.max) * 100 + "%" }}>
       {props.value}
     </span>
   </div>

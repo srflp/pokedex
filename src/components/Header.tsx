@@ -1,9 +1,9 @@
-import { headerContainer, headerText } from "./Header.css";
+import styles from "./Header.module.css";
 
 export function Header() {
   return (
-    <div class={headerContainer}>
-      <h1 class={headerText}>Pokédex</h1>
+    <div class={styles.headerContainer}>
+      <h1 class={styles.headerText}>Pokédex</h1>
     </div>
   );
 }

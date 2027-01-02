@@ -1,0 +1,44 @@
+/* --type-color is set inline by PokemonView.tsx */
+.typeBadge {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+  border-radius: 5px;
+  background-color: var(--type-color);
+  padding: 0.5rem;
+  margin-right: 0.25rem;
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.backRow {
+  margin: 0.25rem;
+}
+
+.mainColumn {
+  flex-direction: column;
+  align-items: center;
+}
+
+.pageTitle {
+  font-size: 2rem;
+  margin: 0.5rem;
+  font-family: "VT323", monospace;
+}
+
+.spriteImage {
+  margin: 0.5rem;
+}
+
+.statsContainer {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.7rem;
+  box-sizing: border-box;
+}
+
+.heightText {
+  margin-bottom: 1.2rem;
+}

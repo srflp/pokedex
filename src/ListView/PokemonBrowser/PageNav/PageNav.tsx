@@ -2,7 +2,7 @@ import { PageNumberInput } from "./PageNumberInput";
 import { Flex } from "../../../components/BaseComponents";
 import { Button } from "../../../components/Button";
 import { useListSearch } from "../../useListSearch";
-import { nav, pageNumber } from "./PageNav.css";
+import styles from "./PageNav.module.css";
 
 interface Props {
   totalPages: number;
@@ -19,7 +19,7 @@ export const PageNav = (props: Props) => {
   };
 
   return (
-    <nav class={nav}>
+    <nav class={styles.nav}>
       <Flex>
         <Button onClick={() => setPage(1)} hide={search.page === 1}>
           &lt;&lt;
@@ -28,7 +28,7 @@ export const PageNav = (props: Props) => {
           &lt; prev
         </Button>
       </Flex>
-      <label class={pageNumber}>
+      <label class={styles.pageNumber}>
         page <PageNumberInput totalPages={props.totalPages} />/{props.totalPages}
       </label>
       <Flex>

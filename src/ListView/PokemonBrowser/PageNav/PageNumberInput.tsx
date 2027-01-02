@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { useListSearch } from "../../useListSearch";
-import { pageNumberInput } from "./PageNumberInput.css";
+import styles from "./PageNumberInput.module.css";
 
 interface Props {
   totalPages: number;
@@ -27,7 +27,7 @@ export const PageNumberInput = (props: Props) => {
   return (
     <input
       type="text"
-      class={pageNumberInput}
+      class={styles.pageNumberInput}
       value={inputValue()}
       onInput={(e) => handleInput(e.currentTarget)}
       onFocus={(e) => e.currentTarget.select()}

@@ -25,6 +25,7 @@ It should start on port 3000.
 
 ## Changelog
 
+- **2027-01-02** — Replaced vanilla-extract with CSS Modules, which Solid's docs recommend for component styles and Vite supports out of the box. Removed four dev dependencies and ~0.9 kB gzip of JS + CSS.
 - **2027-01-02** — Migrated from React to [Solid 2.0](https://www.solidjs.com/). Replaced TanStack Query with Solid's built-in async and a small in-memory cache, TanStack Router with [`@solidjs/router`](https://github.com/solidjs/solid-router), and `clsx` with Solid's `class` arrays. Failed requests now show a retry button. Type filters in the URL changed from `?types=["fire"]` to `?types=fire`; old links still work. JS went from ~115 kB to ~37 kB gzip.
 - **2026-05-17** — Ran `checks` and `e2e` workflows on pushes to `main` (in addition to PRs).
 - **2026-05-17** — Replaced Prettier with [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) (the Oxc formatter, same family as oxlint): swapped the `format` / `format:check` scripts and renamed the CI job. Migrated ignore patterns from `.prettierignore` to `ignorePatterns` in a new `.oxfmtrc.json`. Adopted oxfmt's default `printWidth: 100` (up from Prettier's 80), which reflowed lines across the codebase.

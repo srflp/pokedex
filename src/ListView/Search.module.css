@@ -1,0 +1,15 @@
+.searchInput {
+  font-size: 1.7rem;
+  background-color: transparent;
+  width: 100%;
+  border: none;
+  text-align: center;
+  -moz-appearance: textfield;
+  -webkit-appearance: none;
+  outline: none;
+  padding: 0.5rem 0;
+
+  &::placeholder {
+    color: #8b747a;
+  }
+}
